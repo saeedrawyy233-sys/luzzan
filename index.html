@@ -1,0 +1,568 @@
+ <!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUZZAN</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  :root { --orange: #ff8000b6; --black: #111; --white: #fff; }
+ 
+    * { margin:0; padding:0; box-sizing:border-box; font-family:'Cairo', sans-serif; scroll-behavior:smooth; }
+  
+  /* 1. شاشة التحميل 4 نقط */
+  #loader { position:fixed; top:0; left:0; width:100%; height:100%; background:var(--orange); 
+            display:flex; justify-content:center; align-items:center; z-index:9999; }
+  .dots span { width:15px; height:15px; margin:0 5px; background:#fff; border-radius:50%; display:inline-block;
+               animation: bounce 1.4s infinite ease-in-out both; }
+  .dots span:nth-child(1){animation-delay:-0.32s;}
+  .dots span:nth-child(2){animation-delay:-0.16s;}
+  @keyframes bounce { 0%,80%,100%{transform:scale(0);} 40%{transform:scale(1);} }
+
+  /* 2. القايمة */
+  .navbar {
+    position: fixed; top: 0; right: 0; width: 100%;
+    padding: 20px 60px; display: flex; justify-content: space-between; align-items: center;
+    background: transparent; z-index: 998; transition: 0.4s;
+  }
+  .navbar.sticky { background: var(--orange); box-shadow: 0 5px 20px rgba(0,0,0,0.2); }
+  .navbar .logo { color: var(--white); font-size: 28px; font-weight: 700; }
+  .navbar .nav-links { display: flex; list-style: none; gap: 30px; align-items:center; }
+  .navbar .nav-links a { color: var(--white); text-decoration: none; font-size: 18px; font-weight: 600; }
+  .lang-btn { background:var(--white); color:var(--orange); border:none; padding:8px 15px; border-radius:20px; cursor:pointer; font-weight:700; }
+
+  /* 3. الهيرو بصورة + فلتر برتقاني */
+  .hero {
+    height: 100vh;
+    background: url("wewe.jpg") center/cover no-repeat; /* << غير الصورة دي */
+    display: flex; align-items: center; justify-content: center; text-align: center; color: var(--white);
+    position: relative;
+  }
+  .hero::after { /* الفلتر البرتقاني الشفاف */
+    content:''; position:absolute; top:0; left:0; width:100%; height:100%; background:rgba(255,127,0,0.6);
+  }
+  .hero-content { position: relative; z-index: 2; }
+  .hero-content h1 { font-size: 60px; border-top: 4px solid var(--white); padding-top: 20px; animation: fadeIn 1.5s; }
+  
+  /* 4. الاقسام */
+  section { padding: 80px 20px; }
+  .title { text-align: center; font-size: 40px; color: var(--orange); margin-bottom: 50px; }
+
+  /* 5. فورم الواتس */
+  .contact { background: #ffffff; }
+  .contact form { max-width: 600px; margin: auto; display: flex; flex-direction: column; gap: 15px; }
+  .contact input, .contact textarea { padding: 15px; border: 1px solid #ffffff; border-radius: 10px; font-size: 16px; }
+  .contact button { background: var(--orange); color: var(--white); padding: 15px; border: none; border-radius: 10px; font-size: 18px; cursor: pointer; }
+
+  /* 6. زرار الواتس الطاير */
+  .whatsapp-float {
+    position:fixed; width:60px; height:60px; bottom:40px; right:40px; background:#25d366;
+    color:#FFF; border-radius:50px; text-align:center; font-size:30px; z-index:100; display:flex; align-items:center; justify-content:center; text-decoration:none;
+  }
+
+  @keyframes fadeIn { from {opacity:0;} to {opacity:1;} }
+  
+/* السلايدر */
+.slider {
+  overflow: hidden;
+  background: #fff;
+  padding: 10px 0;
+}
+
+.slider-track {
+  display: flex;
+  gap: 8px;
+  animation: scroll 20s linear infinite;
+}
+
+.slider-track img {
+  width: 200px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 3px solid #f8d7e3;
+  flex-shrink: 0;
+}
+
+/* حركة السلايدر */
+@keyframes scroll {
+ 0% { transform: translateX(0); }
+ 100% { transform: translateX(-50%); } /* عشان يلف */
+}
+
+/* يقف لما تحط الماوس عليه */
+.slider:hover .slider-track {
+  animation-play-state: paused;
+}
+
+/* للموبايل */
+@media (max-width: 768px) {
+  .order-top { font-size: 22px; }
+  .slider-track img { width: 150px; height: 100px; }
+}
+   @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap');
+    body { font-family: 'Cairo', sans-serif; scroll-behavior: smooth; }
+    
+    .hero-bg {
+      background: linear-gradient(rgba(29, 5, 5, 0.712), rgba(194, 13, 13, 0.774)), 
+                  url('WhatsApp Image 2026-07-26 at 7.41.59 PM.jpeg') center/cover;
+      animation: zoom 20s infinite alternate;
+    }
+    @keyframes zoom { from {transform: scale(1);} to {transform: scale(1.1);} }
+
+    .nav-scrolled { background: #f00c0c9a; box-shadow: 0 4px 20px rgba(223, 16, 16, 0.863); }
+    .lang-btn.active { background: #28a757 !important; } /* اخضر لما تتحرك */
+    
+    .card { transition: all 0.3s;text-decoration: line-through;text-decoration: none; }
+    .card:hover { transform: translateY(-10px); box-shadow: 0 10px 30px rgba(124, 197, 90, 0.603); }
+    
+    .phone-mockup { animation: float 3s ease-in-out infinite; }
+    @keyframes float { 0%,100% {transform: translateY(0);} 50% {transform: translateY(-15px);} }
+    .one{color: #28a757;}
+    .tow{color: rgba(233, 14, 14, 0.534);}
+ .three a:hover{text-decoration: underline;transition: all 1s;}
+ .order-banner {
+  max-width: 1200px;
+  margin: 40px auto;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #d14d73; /* اللون الوردي */
+  box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+}
+
+/* الشريط اللي فوق */
+.order-top {
+  background: #c0396b;
+  color: white;
+  text-align: center;
+  font-size: 28px;
+  font-weight: 900;
+  padding: 15px;
+  position: relative;
+  font-family: 'Cairo', sans-serif;
+}
+
+.hand {
+  position: absolute;
+  right: 52%;
+  animation: point 1.2s infinite;
+  font-size: 30px;
+}
+
+@keyframes point {
+  0%, 100% { transform: translateY(0); }
+ 50% { transform: translateY(-5px); }
+}
+
+/* السلايدر */
+.slider {
+  overflow: hidden;
+  background: #fff;
+  padding: 10px 0;
+}
+
+.slider-track {
+  display: flex;
+  gap: 8px;
+  animation: scroll 20s linear infinite;
+}
+
+.slider-track img {
+  width: 200px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 3px solid #f8d7e3;
+  flex-shrink: 0;
+}
+
+/* حركة السلايدر */
+@keyframes scroll {
+ 0% { transform: translateX(0); }
+ 100% { transform: translateX(-50%); } /* عشان يلف */
+}
+
+/* يقف لما تحط الماوس عليه */
+.slider:hover .slider-track {
+  animation-play-state: paused;
+}
+
+/* للموبايل */
+@media (max-width: 768px) {
+  .order-top { font-size: 22px; }
+  .slider-track img { width: 150px; height: 100px; }
+}
+.contact-section {
+  padding: 50px 20px;
+  background: #fff;
+  font-family: 'Cairo', sans-serif;
+}
+.section-title {
+  text-align: center;
+  font-size: 32px;
+  font-weight: 900;
+  color: #b41e1e; /* لون كشري هند */
+  margin-bottom: 30px;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.contact-card {
+  text-decoration: none;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  transition: transform 0.3s;
+}
+.contact-card:hover {
+  transform: translateY(-5px);
+}
+
+/* الجزء اللي فوق */
+.card-top {
+  padding: 30px 20px;
+  text-align: center;
+  color: white;
+}
+.card-top img {
+  width: 70px;
+  height: 70px;
+  margin-bottom: 10px;
+  background: white;
+  border-radius: 20px;
+  padding: 10px;
+}
+.card-top h3 {
+  font-size: 22px;
+  font-weight: 800;
+}
+
+/* الوان الخلفيات */
+.whatsapp-bg { background: #00bcd4; background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23000' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E"); }
+.messenger-bg { background: #0084ff; }
+.red-border { background: white; border: 3px solid #b41e1e; }
+.red-border h3 { color: #333; }
+
+/* الجزء اللي تحت البرتقاني */
+.card-bottom {
+  background: #ff8a65;
+  padding: 15px;
+  text-align: center;
+  color: white;
+}
+.icon-small {
+  width: 35px;
+  height: 35px;
+  background: white;
+  border-radius: 50%;
+  padding: 5px;
+  margin-bottom: 5px;
+}
+.card-bottom p {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 5px 0;
+}
+.card-bottom span {
+  font-size: 16px;
+  font-weight: 600;
+  direction: ltr;
+  display: block;
+}
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap');
+
+.menu-section {
+  padding: 60px 20px;
+  background: #fdf6f3;
+  font-family: 'Cairo', sans-serif;
+}
+
+.menu-title {
+  text-align: center;
+  font-size: 40px;
+  font-weight: 900;
+  color: #b41e1e; /* احمر كشري هند */
+  margin-bottom: 5px;
+}
+.menu-subtitle {
+  text-align: center;
+  font-size: 18px;
+  color: #555;
+  margin-bottom: 40px;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.menu-card {
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+  transition: 0.3s;
+  border: 2px solid transparent;
+}
+.menu-card:hover {
+  transform: translateY(-8px);
+  border-color: #b41e1e;
+}
+
+.menu-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.menu-info {
+  padding: 20px;
+  text-align: center;
+}
+
+.menu-info h3 {
+  font-size: 22px;
+  font-weight: 800;
+  color: #333;
+  margin-bottom: 8px;
+}
+.one {
+    background-color: #111;
+    height: 190px;
+
+}
+
+.one p{
+    color: #fff;
+    text-align: center;
+}
+
+.menu-info p {
+  font-size: 14px;
+  color: #777;
+  margin-bottom: 15px;
+  min-height: 40px;
+}
+
+.price {
+  font-size: 26px;
+  font-weight: 900;
+  color: #b41e1e;
+  margin-bottom: 15px;
+}
+
+.order-btn {
+  display: block;
+  background: #b41e1e;
+  color: white;
+  padding: 12px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 16px;
+  transition: 0.3s;
+}
+.order-btn:hover {
+  background: #8e1717;
+}
+
+  @media(max-width:768px){ .navbar { padding: 15px 20px; } .hero-content h1 { font-size: 40px; } .whatsapp-float{right:20px; bottom:20px;} }
+</style>
+</head>
+<body>
+
+<!-- 1. شاشة التحميل -->
+<div id="loader"><div class="dots"><span></span><span></span><span></span><span></span></div></div>
+
+<!-- 2. القايمة -->
+<nav class="navbar">
+  <div class="logo" data-ar="L U Z Z A N" data-en="LUZZAN">L U Z Z A N</div>
+  <ul class="nav-links">
+    <li><a href="#home" data-ar="الرئيسية" data-en="Home">Home</a></li>
+    <li><a href="#about" data-ar="عن الشركة" data-en="About">About</a></li>
+    <li><a href="#projects" data-ar="مشاريعنا" data-en="Projects">Projects</a></li>
+    <li><a href="#contact" data-ar="تواصل" data-en="Contact">Contact</a></li>
+    <li><button class="lang-btn" onclick="toggleLang()">عربي</button></li>
+  </ul>
+</nav>
+
+<!-- 3. الهيرو -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    
+  </div>
+</section>
+
+<!-- 4. عن الشركة -->
+<section id="about">
+  <h2 class="title" data-ar="عن الشركة" data-en="About Us">About Us</h2>
+  <p style="max-width:800px; margin:auto; text-align:center; font-size:18px;" data-ar="    تُعد شركة لوزان من الشركات الرائدة في مجال تقديم الفرص الاستثمارية المتميزة، حيث نحرص على توفير حلول استثمارية تضمن أعلى عائد ممكن لعملائنا. وننفرد بامتلاك مواقع استراتيجية في مختلف المناطق الحيوية التي تتميز بأعلى نسب التشغيل والكثافة السكانية، مما يمنح استثماراتك قوة إضافية وفرصة لتحقيق نجاح مستدام على المدى الطويل.
+
+
+Alwazzan is a leading company in providing distinguished investment opportunities. We are committed to offering investment solutions that ensure the highest possible return for our clients.
+
+We uniquely own strategic locations in various vital areas characterized by the highest occupancy rates and population density, which gives your investments additional strength and an opportunity to achieve sustainable long-term success.
+
+---
+
+">
+
+
+Alwazzan is a leading company in providing distinguished investment opportunities. We are committed to offering investment solutions that ensure the highest possible return for our clients.
+
+We uniquely own strategic locations in various vital areas characterized by the highest occupancy rates and population density, which gives your investments additional strength and an opportunity to achieve sustainable long-term success.
+
+---
+
+   </p>
+</section><br><br><br><br><br>
+ <!-- السلايدر بتاع الصور -->
+  <div  class="slider" id="projects">
+    <div class="slider-track">
+      <img src="hhkk.jpg" alt="كشري">
+      <img src="90ioiou.jpg" alt="حلو">
+      <img src="ssss.jpg" alt="عصير">
+      <img src="yuyuyu.jpg" alt="كشري بالكبدة">
+      <img src="nmnnm.jpg" alt="كشري">
+      <img src="nsn.jpg" alt="كشري">
+      <img src="hkk00pp.jpg" alt="كشري">
+      <img src="bnbn.jpg" alt="حلو">
+      <!-- بنكرر الصور عشان السلايدر يلف لانهائي -->
+      <img src="hhkk.jpg" alt="كشري">
+      <img src="dgggf.jpg" alt="حلو">
+    </div>
+  </div>
+  <br><br><br>
+   
+      
+        
+    
+<!-- 5. التواصل - بيبعت واتس -->
+<section class="contact" id="contact">
+    </div>
+  <!-- SECTIONS -->
+  <!-- قسم التواصل -->
+<div id="contact" class= "contact-section">
+  <h2 class="section-title">تواصل معانا</h2>
+  
+  <div class="contact-grid">
+    
+    <!-- كارت الهوت لاين -->
+    <a href="tel:201090886600" class="contact-card">
+      <div class="card-top red-border">
+        <img src="download.png" alt="hotline">
+        <h3>HOTLINE</h3>
+      </div>
+      <div class="card-bottom">
+        <img src="https://cdn-icons-png.flaticon.com/512/2830/2830300.png" class="icon-small">
+        <p>الخط الساخن</p>
+        <span>201090886600</span>
+      </div>
+    </a>
+
+    <!-- كارت واتساب 1 -->
+    <a href="https://wa.me/201090886600" target="_blank" class="contact-card">
+      <div class="card-top whatsapp-bg">
+        <img src="https://cdn-icons-png.flaticon.com/512/124/124034.png" alt="whatsapp">
+        <h3>WhatsApp</h3>
+      </div>
+      <div class="card-bottom">
+        <img src="https://cdn-icons-png.flaticon.com/512/124/124034.png" class="icon-small">
+        <p>واتس أب</p>
+        <span>201090886600</span>
+      </div>
+    </a>
+
+    <!-- كارت واتساب 2 -->
+    <a href="https://wa.me/201090886600" target="_blank" class="contact-card">
+      <div class="card-top whatsapp-bg">
+        <img src="https://cdn-icons-png.flaticon.com/512/124/124034.png" alt="whatsapp">
+        <h3>WhatsApp</h3>
+      </div>
+      <div class="card-bottom">
+        <img src="https://cdn-icons-png.flaticon.com/512/124/124034.png" class="icon-small">
+        <p>واتس أب</p>
+        <span>201090886600</span>
+      </div>
+    </a>
+
+    <!-- كارت ماسنجر -->
+    <a href="https://www.facebook.com/share/LUZZAN/" target="_blank" class="contact-card">
+      <div class="card-top messenger-bg">
+        <img src="https://cdn-icons-png.flaticon.com/512/5968/5968764.png" alt="messenger">
+        <h3></h3>
+      </div>
+      <div class="card-bottom">
+        <img src="https://cdn-icons-png.flaticon.com/512/5968/5968764.png" class="icon-small">
+        <p>الفيسبوك</p>
+      </div>
+    </a>
+
+  </div>
+</div>
+  <h2 class="title" data-ar="تواصل معنا" data-en="Contact Us">Contact Us</h2>
+  <form onsubmit="sendWhatsApp(event)">
+    <input type="text" id="name" placeholder="Name / الاسم" required>
+    <input type="tel" id="phone" placeholder="Phone / الرقم" required>
+    <textarea id="msg" rows="4" placeholder="Message / الرسالة"></textarea>
+    <button type="submit" data-ar="إرسال على واتساب" data-en="Send on WhatsApp">Send on WhatsApp</button>
+  </form>
+</section>
+<div class="one">
+    <br><br><br>
+<P>WEB TASK 01221823684@</P>
+<p>company in 10in ramdan city</p>
+</div>
+
+<!-- 6. زرار الواتس الطاير -->
+<a href="https://wa.me/201090886600" class="whatsapp-float" target="_blank">💬</a> <!-- << حط رقمك هنا -->
+
+<script>
+let currentLang = 'en';
+
+// 1. اخفاء شاشة التحميل
+window.addEventListener('load', () => {
+  setTimeout(() => document.getElementById('loader').style.display = 'none', 1500);
+});
+
+// 2. القايمة تقلب برتقاني
+window.addEventListener('scroll', () => {
+  document.querySelector('.navbar').classList.toggle('sticky', window.scrollY > 50);
+});
+
+// 3. زرار اللغة عربي / انجليزي
+function toggleLang(){
+  currentLang = currentLang === 'en' ? 'ar' : 'en';
+  document.documentElement.lang = currentLang;
+  document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+  document.querySelector('.lang-btn').innerText = currentLang === 'ar' ? 'English' : 'عربي';
+  
+  document.querySelectorAll('[data-ar]').forEach(el => {
+    el.innerText = el.getAttribute(`data-${currentLang}`);
+  });
+}
+
+// 4. الفورم يبعت واتس على طول
+function sendWhatsApp(e){
+  e.preventDefault();
+  let name = document.getElementById('name').value;
+  let phone = document.getElementById('phone').value;
+  let msg = document.getElementById('msg').value;
+  let whatsappNumber = "201090886600"; // << حط رقمك هنا بدون +
+  let url = `https://wa.me/${201090886600}?text=Name: ${name}%0APhone: ${phone}%0AMessage: ${msg}`;
+  window.open(url, '_blank');
+}
+</script>
+
+</body>
+</html>
